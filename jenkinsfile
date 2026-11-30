@@ -1,0 +1,36 @@
+pipeline{
+    agent any
+    stages{
+        stage('code'){
+            steps{
+                git 'https://github.com/G-Sadik/practice'
+            }
+        }
+        stage('build'){
+            steps{
+                sh 'mvn clean package'
+            }
+        }
+        stage('deploy'){
+            steps{
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'sadik', path: '', url: 'http://localhost:8080/')], contextPath: 'nike-sonar', war: 'target/*.war'
+            }
+        }
+        stage('nexus'){
+            steps{
+                nexusArtifactUploader artifacts: [[artifactId: 'myapp', classifier: '', file: 'target/myapp.war', type: '.war']], credentialsId: 'nexux', groupId: 'com.example', nexusUrl: 'localhost:8081', nexu>
+            }
+        }
+        stage('sonar') {
+                environment {
+                    scannerHome = tool  'sonar-scanner'
+                }
+                    steps{
+                        withSonarQubeEnv('sonar'){
+                            sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=my-project -Dsonar.sources=src -Dsonar.java.binaries=target/classes"
+                        }
+                    }
+            }
+        }
+    }
+
