@@ -1,4 +1,4 @@
-pipeline{
+ipeline{
     agent any
     stages{
         stage('code'){
@@ -33,4 +33,3 @@ pipeline{
             }
         }
     }
-
