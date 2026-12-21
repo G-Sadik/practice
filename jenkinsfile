@@ -13,12 +13,12 @@ pipeline{
         }
         stage('deploy'){
             steps{
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'sadik', path: '', url: 'http://localhost:8080/')], contextPath: 'nike-sonar', war: 'target/*.war'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'sadik', path: '', url: 'http://localhost:8080/')], contextPath: 'docker-project', war: 'target/*.war'
             }
         }
         stage('nexus'){
             steps{
-                nexusArtifactUploader artifacts: [[artifactId: 'myapp', classifier: '', file: 'target/myapp.war', type: '.war']], credentialsId: 'nexux', groupId: 'com.example', nexusUrl: 'localhost:8081', nexusVersion: 'nexus3', protocol: 'http', repository: 'nike-web', version: '1.0.0'
+                nexusArtifactUploader artifacts: [[artifactId: 'myapp', classifier: '', file: 'target/myapp.war', type: '.war']], credentialsId: 'nexux', groupId: 'com.example', nexusUrl: 'localhost:8081', nexusVersion: 'nexus3', protocol: 'http', repository: 'docker-web', version: '1.0.0'
             }
         }
         stage('sonar') {
